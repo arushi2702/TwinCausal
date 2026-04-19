@@ -1,0 +1,66 @@
+# Dependencies
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Private interview prep
+docs/INTERVIEW_DEMO_SCRIPT.md
+
+# Build outputs
+.next/
+dist/
+build/
+out/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Python tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Data and model artifacts
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.joblib
+*.parquet
+*.csv
+
+# Keep synthetic data docs/placeholders, but ignore generated datasets by default
+twincausal/data/synthetic/*.csv
+twincausal/data/synthetic/*.parquet
+!twincausal/data/synthetic/.gitkeep
+
+# Generated TwinCausal artifacts
+twincausal/data/synthetic/federated_updates/
+twincausal/data/synthetic/digital_twin_artifacts/
+twincausal/data/synthetic/evaluation_artifacts/
+twincausal/data/synthetic/site_validation_summary.csv
+
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Docker/local runtime
+docker-compose.override.yml
+
+# Private interview prep
+docs/INTERVIEW_DEMO_SCRIPT.md

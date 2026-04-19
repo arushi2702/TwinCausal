@@ -1,0 +1,107 @@
+{
+  "method": "correlation_scaled_lifestyle_counterfactual",
+  "scenarios": {
+    "improve_activity": {
+      "type_2_diabetes": {
+        "mean_delta": 0.0324,
+        "median_delta": 0.0324
+      },
+      "hypertension": {
+        "mean_delta": 0.12472,
+        "median_delta": 0.1322
+      },
+      "chronic_kidney_disease": {
+        "mean_delta": 0.04758,
+        "median_delta": 0.0483
+      },
+      "coronary_artery_disease": {
+        "mean_delta": -0.03565,
+        "median_delta": -0.0405
+      },
+      "depression": {
+        "mean_delta": -0.03026,
+        "median_delta": -0.0299
+      },
+      "COPD": {
+        "mean_delta": 0.0272,
+        "median_delta": 0.0272
+      },
+      "obesity": {
+        "mean_delta": -0.08831,
+        "median_delta": -0.0884
+      },
+      "liver_disease": {
+        "mean_delta": -0.00369,
+        "median_delta": -0.0045
+      }
+    },
+    "improve_diet": {
+      "type_2_diabetes": {
+        "mean_delta": 0.0048,
+        "median_delta": 0.0048
+      },
+      "hypertension": {
+        "mean_delta": -0.0104,
+        "median_delta": -0.0104
+      },
+      "chronic_kidney_disease": {
+        "mean_delta": -0.0137,
+        "median_delta": -0.0137
+      },
+      "coronary_artery_disease": {
+        "mean_delta": -0.01581,
+        "median_delta": -0.0164
+      },
+      "depression": {
+        "mean_delta": 0.0073,
+        "median_delta": 0.0073
+      },
+      "COPD": {
+        "mean_delta": -0.0032,
+        "median_delta": -0.0032
+      },
+      "obesity": {
+        "mean_delta": -0.0138,
+        "median_delta": -0.0138
+      },
+      "liver_disease": {
+        "mean_delta": -0.00757,
+        "median_delta": -0.0097
+      }
+    },
+    "improve_sleep_and_stress": {
+      "type_2_diabetes": {
+        "mean_delta": 0.0216,
+        "median_delta": 0.0216
+      },
+      "hypertension": {
+        "mean_delta": 0.0199,
+        "median_delta": 0.0199
+      },
+      "chronic_kidney_disease": {
+        "mean_delta": 0.0153,
+        "median_delta": 0.0153
+      },
+      "coronary_artery_disease": {
+        "mean_delta": 0.0258,
+        "median_delta": 0.0258
+      },
+      "depression": {
+        "mean_delta": -0.02712,
+        "median_delta": -0.0299
+      },
+      "COPD": {
+        "mean_delta": -0.02469,
+        "median_delta": -0.0252
+      },
+      "obesity": {
+        "mean_delta": -0.0262,
+        "median_delta": -0.0262
+      },
+      "liver_disease": {
+        "mean_delta": 0.0289,
+        "median_delta": 0.0289
+      }
+    }
+  }
+}

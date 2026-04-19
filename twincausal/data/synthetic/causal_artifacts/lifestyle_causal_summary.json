@@ -1,0 +1,277 @@
+{
+  "method": "confounder_adjusted_permutation_importance",
+  "targets": {
+    "type_2_diabetes": {
+      "top_lifestyle_contributors": [
+        {
+          "factor": "exercise_minutes_per_week",
+          "effect_score": 0.067707,
+          "uncertainty": 0.005148
+        },
+        {
+          "factor": "diet_quality_score",
+          "effect_score": 0.031489,
+          "uncertainty": 0.004361
+        },
+        {
+          "factor": "stress_level",
+          "effect_score": 0.030839,
+          "uncertainty": 0.001984
+        },
+        {
+          "factor": "sleep_quality_score",
+          "effect_score": 0.030095,
+          "uncertainty": 0.001949
+        },
+        {
+          "factor": "sedentary_hours_per_day",
+          "effect_score": 0.01922,
+          "uncertainty": 0.001289
+        },
+        {
+          "factor": "alcohol_units_per_week",
+          "effect_score": 0.013429,
+          "uncertainty": 0.000695
+        }
+      ]
+    },
+    "hypertension": {
+      "top_lifestyle_contributors": [
+        {
+          "factor": "exercise_minutes_per_week",
+          "effect_score": 0.048189,
+          "uncertainty": 0.002457
+        },
+        {
+          "factor": "sedentary_hours_per_day",
+          "effect_score": 0.018991,
+          "uncertainty": 0.003646
+        },
+        {
+          "factor": "diet_quality_score",
+          "effect_score": 0.016295,
+          "uncertainty": 0.001631
+        },
+        {
+          "factor": "sleep_quality_score",
+          "effect_score": 0.0147,
+          "uncertainty": 0.002717
+        },
+        {
+          "factor": "stress_level",
+          "effect_score": 0.011757,
+          "uncertainty": 0.001128
+        },
+        {
+          "factor": "alcohol_units_per_week",
+          "effect_score": 0.009765,
+          "uncertainty": 0.001103
+        }
+      ]
+    },
+    "chronic_kidney_disease": {
+      "top_lifestyle_contributors": [
+        {
+          "factor": "exercise_minutes_per_week",
+          "effect_score": 0.060068,
+          "uncertainty": 0.010204
+        },
+        {
+          "factor": "sleep_quality_score",
+          "effect_score": 0.02549,
+          "uncertainty": 0.002506
+        },
+        {
+          "factor": "stress_level",
+          "effect_score": 0.024753,
+          "uncertainty": 0.003162
+        },
+        {
+          "factor": "diet_quality_score",
+          "effect_score": 0.021289,
+          "uncertainty": 0.002809
+        },
+        {
+          "factor": "sedentary_hours_per_day",
+          "effect_score": 0.01569,
+          "uncertainty": 0.000733
+        },
+        {
+          "factor": "alcohol_units_per_week",
+          "effect_score": 0.009347,
+          "uncertainty": 0.000751
+        }
+      ]
+    },
+    "coronary_artery_disease": {
+      "top_lifestyle_contributors": [
+        {
+          "factor": "sedentary_hours_per_day",
+          "effect_score": 0.042941,
+          "uncertainty": 0.002406
+        },
+        {
+          "factor": "stress_level",
+          "effect_score": 0.027774,
+          "uncertainty": 0.005011
+        },
+        {
+          "factor": "exercise_minutes_per_week",
+          "effect_score": 0.020631,
+          "uncertainty": 0.001182
+        },
+        {
+          "factor": "diet_quality_score",
+          "effect_score": 0.016319,
+          "uncertainty": 0.002128
+        },
+        {
+          "factor": "sleep_quality_score",
+          "effect_score": 0.010148,
+          "uncertainty": 0.001056
+        },
+        {
+          "factor": "alcohol_units_per_week",
+          "effect_score": 0.007909,
+          "uncertainty": 0.001285
+        }
+      ]
+    },
+    "depression": {
+      "top_lifestyle_contributors": [
+        {
+          "factor": "stress_level",
+          "effect_score": 0.762496,
+          "uncertainty": 0.032896
+        },
+        {
+          "factor": "sedentary_hours_per_day",
+          "effect_score": 0.073388,
+          "uncertainty": 0.019519
+        },
+        {
+          "factor": "diet_quality_score",
+          "effect_score": 0.033944,
+          "uncertainty": 0.013048
+        },
+        {
+          "factor": "alcohol_units_per_week",
+          "effect_score": 0.032412,
+          "uncertainty": 0.003207
+        },
+        {
+          "factor": "sleep_quality_score",
+          "effect_score": 0.015227,
+          "uncertainty": 0.001777
+        },
+        {
+          "factor": "exercise_minutes_per_week",
+          "effect_score": 0.00845,
+          "uncertainty": 0.002946
+        }
+      ]
+    },
+    "COPD": {
+      "top_lifestyle_contributors": [
+        {
+          "factor": "sleep_quality_score",
+          "effect_score": 0.111365,
+          "uncertainty": 0.013771
+        },
+        {
+          "factor": "alcohol_units_per_week",
+          "effect_score": 0.109367,
+          "uncertainty": 0.015072
+        },
+        {
+          "factor": "sedentary_hours_per_day",
+          "effect_score": 0.090209,
+          "uncertainty": 0.009488
+        },
+        {
+          "factor": "exercise_minutes_per_week",
+          "effect_score": 0.067613,
+          "uncertainty": 0.010763
+        },
+        {
+          "factor": "diet_quality_score",
+          "effect_score": 0.058357,
+          "uncertainty": 0.010515
+        },
+        {
+          "factor": "stress_level",
+          "effect_score": 0.035729,
+          "uncertainty": 0.006855
+        }
+      ]
+    },
+    "obesity": {
+      "top_lifestyle_contributors": [
+        {
+          "factor": "sleep_quality_score",
+          "effect_score": 0.091198,
+          "uncertainty": 0.011592
+        },
+        {
+          "factor": "sedentary_hours_per_day",
+          "effect_score": 0.062363,
+          "uncertainty": 0.006202
+        },
+        {
+          "factor": "exercise_minutes_per_week",
+          "effect_score": 0.017437,
+          "uncertainty": 0.001651
+        },
+        {
+          "factor": "alcohol_units_per_week",
+          "effect_score": 0.013352,
+          "uncertainty": 0.003273
+        },
+        {
+          "factor": "stress_level",
+          "effect_score": 0.011676,
+          "uncertainty": 0.000792
+        },
+        {
+          "factor": "diet_quality_score",
+          "effect_score": 0.010828,
+          "uncertainty": 0.001258
+        }
+      ]
+    },
+    "liver_disease": {
+      "top_lifestyle_contributors": [
+        {
+          "factor": "alcohol_units_per_week",
+          "effect_score": 0.098084,
+          "uncertainty": 0.006184
+        },
+        {
+          "factor": "diet_quality_score",
+          "effect_score": 0.067613,
+          "uncertainty": 0.01642
+        },
+        {
+          "factor": "stress_level",
+          "effect_score": 0.057936,
+          "uncertainty": 0.004002
+        },
+        {
+          "factor": "sleep_quality_score",
+          "effect_score": 0.014749,
+          "uncertainty": 0.004078
+        },
+        {
+          "factor": "sedentary_hours_per_day",
+          "effect_score": 0.00538,
+          "uncertainty": 0.002685
+        },
+        {
+          "factor": "exercise_minutes_per_week",
+          "effect_score": 0.005242,
+          "uncertainty": 0.001554
+        }
+      ]
+    }
+  }
+}
