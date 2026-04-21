@@ -9,6 +9,13 @@ import {
 import { SectionHeader } from "@/components/SectionHeader";
 import { StatusPill } from "@/components/StatusPill";
 import { API_BASE_URL, tryFetchApi } from "@/lib/api";
+import {
+  WorklistResponse,
+  formatPercent,
+  labelize as sharedLabelize,
+  recommendedAction,
+  scenarioLabel,
+} from "@/lib/patient-flow";
 
 type PatientRisk = {
   disease: string;
@@ -52,10 +59,7 @@ type PatientPageProps = {
 };
 
 function labelize(value: string) {
-  return value
-    .replace("_risk", "")
-    .replaceAll("_", " ")
-    .replace(/\b\w/g, (letter) => letter.toUpperCase());
+  return sharedLabelize(value);
 }
 
 function contributorLabel(value: string) {
@@ -95,10 +99,11 @@ function baselineSimulationData(scenario: CounterfactualScenario | undefined) {
 
 export default async function PatientPage({ params }: PatientPageProps) {
   const { patientId } = await params;
-  const [risks, contributors, counterfactuals] = await Promise.all([
+  const [risks, contributors, counterfactuals, worklist] = await Promise.all([
     tryFetchApi<PatientRiskResponse>(`/digital-twin/patient-risks/${patientId}`),
     tryFetchApi<ContributorResponse>(`/causal/patient-contributors/${patientId}`),
     tryFetchApi<CounterfactualResponse>(`/causal/counterfactuals/${patientId}`),
+    tryFetchApi<WorklistResponse>("/digital-twin/worklist?limit=200"),
   ]);
 
   const connected = Boolean(risks && contributors && counterfactuals);
@@ -117,24 +122,25 @@ export default async function PatientPage({ params }: PatientPageProps) {
     ? topScenarioDeltas(selectedScenario)
     : [];
   const baselineData = baselineSimulationData(selectedScenario);
+  const queueItem = worklist?.items.find((item) => item.patient_id === patientId);
 
   return (
-    <main className="min-h-screen bg-[#eef4ef] px-6 py-8 text-[#10251b] md:px-10">
+    <main className="min-h-screen bg-[#edf2f7] px-6 py-8 text-[#162235] md:px-10">
       <section className="mx-auto max-w-7xl">
-        <AppNav badge={connected ? "Patient Twin" : "Offline"} />
+        <AppNav badge={connected ? "Patient case study" : "Patient case study"} />
 
         <header className="mt-12 grid gap-8 lg:grid-cols-[1fr_0.72fr]">
           <SectionHeader
-            eyebrow="Patient Explorer"
-            title={`Follow ${patientId} through the full AI pipeline.`}
-            description="This drill-down view is designed for interviews: one synthetic patient, one coherent story, and live API artifacts behind every panel."
+            eyebrow="Patient Case Study"
+            title={`Following ${patientId} from raised risk signal to projected intervention response.`}
+            description="This page is the most concrete expression of the project idea. It turns one synthetic patient into an interpretable story: what risk surfaced, which lifestyle patterns seem relevant, and which healthier scenario appears most promising."
           />
 
-          <aside className="rounded-[2rem] bg-[#10251b] p-6 text-white shadow-2xl shadow-[#173f2a]/15">
+          <aside className="rounded-[2rem] bg-[#24364f] p-6 text-white shadow-2xl shadow-[#24364f]/15">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-sm font-semibold text-[#a8c5b3]">
-                  Patient Trace
+                <p className="text-sm font-semibold text-[#c8d5e6]">
+                  Patient context
                 </p>
                 <h2 className="mt-3 text-3xl font-black tracking-[-0.04em]">
                   {risks?.site_id ?? contributors?.site_id ?? "--"}
@@ -144,19 +150,19 @@ export default async function PatientPage({ params }: PatientPageProps) {
             </div>
             <div className="mt-6 grid grid-cols-2 gap-3">
               <div className="rounded-2xl border border-white/10 bg-white/8 p-4">
-                <p className="text-sm text-[#a8c5b3]">Risk Targets</p>
-                <p className="mt-2 text-4xl font-black text-[#d8f36a]">
+                <p className="text-sm text-[#c8d5e6]">Risk Targets</p>
+                <p className="mt-2 text-4xl font-black text-[#dbe7f5]">
                   {risks?.ranked_disease_risks.length ?? "--"}
                 </p>
               </div>
               <div className="rounded-2xl border border-white/10 bg-white/8 p-4">
-                <p className="text-sm text-[#a8c5b3]">Scenarios</p>
-                <p className="mt-2 text-4xl font-black text-[#d8f36a]">
+                <p className="text-sm text-[#c8d5e6]">Scenarios</p>
+                <p className="mt-2 text-4xl font-black text-[#dbe7f5]">
                   {counterfactuals?.scenarios.length ?? "--"}
                 </p>
               </div>
             </div>
-            <p className="mt-5 rounded-2xl bg-white/8 p-4 text-sm leading-6 text-[#d9eadf]">
+            <p className="mt-5 rounded-2xl bg-white/8 p-4 text-sm leading-6 text-[#dbe7f5]">
               Sources: {API_BASE_URL}/digital-twin, /causal, and
               /causal/counterfactuals
             </p>
@@ -169,19 +175,64 @@ export default async function PatientPage({ params }: PatientPageProps) {
               Start the backend and generate artifacts to load this patient.
             </h2>
             <p className="mt-3 max-w-3xl leading-7 text-[#486254]">
-              This page expects disease-risk, causal-contributor, and
-              counterfactual simulation artifacts for the selected patient.
+              This page expects disease-risk, lifestyle-contributor, and
+              planning artifacts for the selected patient.
             </p>
           </section>
         ) : (
           <>
-            <section className="mt-10 grid gap-6 lg:grid-cols-2">
+            <section className="mt-10 grid gap-6 xl:grid-cols-3">
               <article className="rounded-[2rem] border border-[#dce7df] bg-white/82 p-6 shadow-sm">
                 <p className="text-sm font-black uppercase tracking-[0.2em] text-[#68806f]">
-                  Disease-Risk Ranking
+                  Why this patient surfaced
                 </p>
                 <h2 className="mt-3 text-3xl font-black tracking-[-0.04em]">
-                  Most likely risks for this twin
+                  Review context
+                </h2>
+                <div className="mt-6 grid gap-3">
+                  <div className="rounded-2xl bg-[#f8fbf8] p-4">
+                    <p className="text-xs font-black uppercase tracking-[0.18em] text-[#68806f]">
+                      Primary concern
+                    </p>
+                    <p className="mt-2 text-lg font-black text-[#173f2a]">
+                      {topRisks[0]?.name ?? "No ranked risk"}
+                    </p>
+                    <p className="text-sm font-bold text-[#486254]">
+                      {formatPercent(topRisks[0]?.value)} predicted risk
+                    </p>
+                  </div>
+                  <div className="rounded-2xl bg-[#f8fbf8] p-4">
+                    <p className="text-xs font-black uppercase tracking-[0.18em] text-[#68806f]">
+                      Leading drivers
+                    </p>
+                    <p className="mt-2 text-sm font-black leading-6 text-[#173f2a]">
+                      {queueItem?.top_contributors.length
+                        ? queueItem.top_contributors
+                            .slice(0, 3)
+                            .map((entry) => labelize(entry.name))
+                            .join(", ")
+                        : "Awaiting contributor analysis"}
+                    </p>
+                  </div>
+                  <div className="rounded-2xl bg-[#f8fbf8] p-4">
+                    <p className="text-xs font-black uppercase tracking-[0.18em] text-[#68806f]">
+                      Recommended next step
+                    </p>
+                    <p className="mt-2 text-sm font-black leading-6 text-[#173f2a]">
+                      {queueItem
+                        ? recommendedAction(queueItem)
+                        : "Compare risk ranking with lifestyle contributors and planning scenarios."}
+                    </p>
+                  </div>
+                </div>
+              </article>
+
+              <article className="rounded-[2rem] border border-[#dce7df] bg-white/82 p-6 shadow-sm">
+                <p className="text-sm font-black uppercase tracking-[0.2em] text-[#68806f]">
+                  Risk ranking
+                </p>
+                <h2 className="mt-3 text-3xl font-black tracking-[-0.04em]">
+                  Highest ranked conditions for this patient
                 </h2>
                 <div className="mt-6">
                   <HorizontalRiskBars data={topRisks} />
@@ -190,10 +241,10 @@ export default async function PatientPage({ params }: PatientPageProps) {
 
               <article className="rounded-[2rem] border border-[#dce7df] bg-white/82 p-6 shadow-sm">
                 <p className="text-sm font-black uppercase tracking-[0.2em] text-[#68806f]">
-                  Lifestyle Contributors
+                  Lifestyle contributors
                 </p>
                 <h2 className="mt-3 text-3xl font-black tracking-[-0.04em]">
-                  Strongest causal-style signals
+                  Strongest adjusted signals
                 </h2>
                 <div className="mt-6">
                   <DeltaBarChart data={topContributors} />
@@ -204,11 +255,11 @@ export default async function PatientPage({ params }: PatientPageProps) {
             <section className="mt-6 grid gap-6 lg:grid-cols-2">
               <article className="rounded-[2rem] border border-[#dce7df] bg-white/82 p-6 shadow-sm">
                 <p className="text-sm font-black uppercase tracking-[0.2em] text-[#68806f]">
-                  Counterfactual Scenario
+                  Planning scenario
                 </p>
                 <h2 className="mt-3 text-3xl font-black tracking-[-0.04em]">
                   {selectedScenario
-                    ? labelize(String(selectedScenario.scenario))
+                    ? scenarioLabel(String(selectedScenario.scenario))
                     : "No scenario"}
                 </h2>
                 <div className="mt-6">
@@ -218,10 +269,10 @@ export default async function PatientPage({ params }: PatientPageProps) {
 
               <article className="rounded-[2rem] border border-[#dce7df] bg-white/82 p-6 shadow-sm">
                 <p className="text-sm font-black uppercase tracking-[0.2em] text-[#68806f]">
-                  Baseline vs Simulated
+                  Baseline vs projected
                 </p>
                 <h2 className="mt-3 text-3xl font-black tracking-[-0.04em]">
-                  Risk movement after lifestyle change
+                  Risk movement after a lifestyle shift
                 </h2>
                 <div className="mt-6">
                   <BaselineSimulationChart data={baselineData} />
@@ -233,17 +284,17 @@ export default async function PatientPage({ params }: PatientPageProps) {
               <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
                 <div>
                   <p className="text-sm font-black uppercase tracking-[0.2em] text-[#68806f]">
-                    Full Scenario Trace
+                    Scenario library
                   </p>
                   <h2 className="mt-3 text-3xl font-black tracking-[-0.04em]">
-                    All counterfactuals for this patient
+                    All available planning scenarios for this patient
                   </h2>
                 </div>
                 <Link
                   href="/simulations"
                   className="rounded-full bg-[#173f2a] px-5 py-3 text-sm font-black text-white"
                 >
-                  Back to Simulation Lab
+                  Back to planning view
                 </Link>
               </div>
 

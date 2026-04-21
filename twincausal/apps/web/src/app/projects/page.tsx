@@ -42,13 +42,13 @@ export default async function ProjectsPage() {
   return (
     <main className="min-h-screen bg-[#eef4ef] px-6 py-8 text-[#10251b] md:px-10">
       <section className="mx-auto max-w-7xl">
-        <AppNav badge={connected ? "Live Registry" : "Offline"} />
+        <AppNav badge={connected ? "Project registry" : "Offline"} />
 
         <header className="mt-12 grid gap-8 lg:grid-cols-[1fr_0.72fr]">
           <SectionHeader
             eyebrow="Project Registry"
-            title="Live workspace metadata for the TwinCausal demo."
-            description="This page reads the project and site registry from FastAPI so the demo can show real backend-managed metadata, not static cards."
+            title="Workspace metadata for the TwinCausal environment."
+            description="This page reads the project and site registry from FastAPI so the workspace can surface backend-managed metadata rather than static placeholders."
           />
 
           <aside className="rounded-[2rem] bg-[#10251b] p-6 text-white shadow-2xl shadow-[#173f2a]/15">

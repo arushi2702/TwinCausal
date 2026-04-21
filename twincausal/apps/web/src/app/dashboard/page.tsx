@@ -2,8 +2,10 @@ import Link from "next/link";
 
 import { AppNav } from "@/components/AppNav";
 import { MetricBarChart } from "@/components/Charts";
+import { EmptyWorkspaceState } from "@/components/EmptyWorkspaceState";
 import { SectionHeader } from "@/components/SectionHeader";
 import { StatusPill } from "@/components/StatusPill";
+import { WorkflowGuide } from "@/components/WorkflowGuide";
 import { API_BASE_URL, tryFetchApi } from "@/lib/api";
 
 type Health = {
@@ -48,29 +50,29 @@ type CounterfactualSummary = {
   scenarios: Record<string, unknown>;
 };
 
-const demoStages = [
+const workflowStages = [
   {
-    label: "1. Federation",
-    title: "Train across site boundaries",
-    detail: "Show local updates and aggregate metrics without centralizing raw rows.",
+    label: "1. Network",
+    title: "Distributed learning across sites",
+    detail: "The study simulates multiple sites that keep raw rows local while sharing aggregate updates.",
     href: "/federation",
   },
   {
-    label: "2. Digital Twin",
-    title: "Rank patient disease risks",
-    detail: "Search a patient twin and open a full risk-to-simulation trace.",
+    label: "2. Patients",
+    title: "Patient-level digital twins",
+    detail: "Each patient profile summarizes time-series trends into a risk, explanation, and planning view.",
     href: "/risks",
   },
   {
-    label: "3. Causal Layer",
-    title: "Explain lifestyle contributors",
-    detail: "Reveal adjusted lifestyle signals behind predicted risk patterns.",
+    label: "3. Insights",
+    title: "Population-level findings",
+    detail: "The cohort view shows which lifestyle signals appear most relevant after adjustment.",
     href: "/causes",
   },
   {
-    label: "4. Counterfactual",
-    title: "Simulate what-if scenarios",
-    detail: "Compare baseline vs simulated risk deltas after lifestyle changes.",
+    label: "4. Planning",
+    title: "Projected intervention response",
+    detail: "Planning scenarios estimate how healthier patterns might change the current risk outlook.",
     href: "/simulations",
   },
 ];
@@ -136,7 +138,7 @@ export default async function DashboardPage() {
       value: health?.status.toUpperCase() ?? "OFFLINE",
       detail: health
         ? `${health.service} v${health.version}`
-        : "Start FastAPI to activate live dashboard",
+        : "Start FastAPI to activate the workspace",
     },
     {
       label: "Federated Sites",
@@ -146,35 +148,35 @@ export default async function DashboardPage() {
     {
       label: "Patient Twins",
       value: formatNumber(federation?.total_patients ?? risks?.count),
-      detail: "Generated from synthetic time-series artifacts",
+      detail: "Built from synthetic longitudinal records",
     },
     {
       label: "Mean AUC",
       value: meanAuc(federation),
-      detail: "Aggregated disease-risk model signal",
+      detail: "Average signal across disease targets",
     },
   ];
 
   return (
-    <main className="min-h-screen bg-[#eef4ef] px-6 py-8 text-[#10251b] md:px-10">
+    <main className="min-h-screen bg-[#edf2f7] px-6 py-8 text-[#162235] md:px-10">
       <section className="mx-auto max-w-7xl">
-        <AppNav badge={connected ? "Command Center" : "Backend Offline"} />
+        <AppNav badge={connected ? "Study design" : "Study design"} />
 
         <header className="mt-12 grid gap-8 lg:grid-cols-[1fr_0.78fr]">
           <SectionHeader
-            eyebrow="Live Research Workspace"
-            title="One command center for the full TwinCausal pipeline."
-            description="Use this dashboard during interviews to prove the app is not static: it checks backend health, reads generated artifacts, and links into each stage of the federated digital twin workflow."
+            eyebrow="Study Design"
+            title="How the TwinCausal study is structured from site network to patient story."
+            description="This page explains the architecture of the project: how the federated cohort is organized, how patient twins are derived, and how cohort-level findings connect to patient-level planning."
           />
 
-          <aside className="rounded-[2rem] bg-[#10251b] p-6 text-white shadow-2xl shadow-[#173f2a]/15">
+          <aside className="rounded-[2rem] bg-[#24364f] p-6 text-white shadow-2xl shadow-[#24364f]/15">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-sm font-semibold text-[#a8c5b3]">
-                  Demo Readiness
+                <p className="text-sm font-semibold text-[#c8d5e6]">
+                  Research status
                 </p>
                 <h2 className="mt-3 text-3xl font-black tracking-[-0.04em]">
-                  {connected ? "Backend connected" : "Waiting for backend"}
+                  {connected ? "Study artifacts connected" : "Narrative available without backend"}
                 </h2>
               </div>
               <StatusPill connected={connected} />
@@ -182,21 +184,21 @@ export default async function DashboardPage() {
             <div className="mt-6 grid gap-3">
               {[
                 ["Disease risks", risks ? "Ready" : "Missing"],
-                ["Causal analysis", causal ? "Ready" : "Missing"],
-                ["Counterfactuals", counterfactual ? "Ready" : "Missing"],
+                ["Population insights", causal ? "Ready" : "Missing"],
+                ["Planning scenarios", counterfactual ? "Ready" : "Missing"],
               ].map(([label, status]) => (
                 <div
                   key={label}
                   className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/8 p-4"
                 >
-                  <span className="text-sm font-bold text-[#d9eadf]">{label}</span>
-                  <span className="text-sm font-black text-[#d8f36a]">
+                  <span className="text-sm font-bold text-[#dbe7f5]">{label}</span>
+                  <span className="text-sm font-black text-[#dbe7f5]">
                     {status}
                   </span>
                 </div>
               ))}
             </div>
-            <p className="mt-5 rounded-2xl bg-white/8 p-4 text-sm leading-6 text-[#d9eadf]">
+            <p className="mt-5 rounded-2xl bg-white/8 p-4 text-sm leading-6 text-[#dbe7f5]">
               API root: {API_BASE_URL}
             </p>
           </aside>
@@ -206,15 +208,15 @@ export default async function DashboardPage() {
           {overviewCards.map((card) => (
             <article
               key={card.label}
-              className="rounded-[1.5rem] border border-[#dce7df] bg-white/82 p-5 shadow-sm"
+              className="rounded-[1.5rem] border border-[#d6dee8] bg-white/90 p-5 shadow-sm"
             >
-              <p className="text-sm font-black uppercase tracking-[0.16em] text-[#68806f]">
+              <p className="text-sm font-black uppercase tracking-[0.16em] text-[#64748b]">
                 {card.label}
               </p>
-              <p className="mt-3 text-4xl font-black text-[#173f2a]">
+              <p className="mt-3 text-4xl font-black text-[#162235]">
                 {card.value}
               </p>
-              <p className="mt-2 text-sm leading-6 text-[#486254]">
+              <p className="mt-2 text-sm leading-6 text-[#475569]">
                 {card.detail}
               </p>
             </article>
@@ -222,27 +224,27 @@ export default async function DashboardPage() {
         </section>
 
         <section className="mt-6 grid gap-6 lg:grid-cols-[0.78fr_1.22fr]">
-          <article className="rounded-[2rem] border border-[#dce7df] bg-white/82 p-6 shadow-sm">
-            <p className="text-sm font-black uppercase tracking-[0.2em] text-[#68806f]">
-              Active Project
+          <article className="rounded-[2rem] border border-[#d6dee8] bg-white/90 p-6 shadow-sm">
+            <p className="text-sm font-black uppercase tracking-[0.2em] text-[#64748b]">
+              Research Aim
             </p>
-            <h2 className="mt-3 text-3xl font-black tracking-[-0.04em] text-[#173f2a]">
+            <h2 className="mt-3 text-3xl font-black tracking-[-0.04em] text-[#162235]">
               {project?.name ?? "Lifestyle Risk Twin MVP"}
             </h2>
-            <p className="mt-3 leading-7 text-[#486254]">
+            <p className="mt-3 leading-7 text-[#475569]">
               {project
                 ? `${project.disease_targets.length} disease targets, ${project.lifestyle_factors.length} lifestyle factors, and ${project.federated_sites} federated sites.`
-                : "Start the backend to load the active project registry."}
+                : "This study explores whether distributed time-series health records can support risk review and lifestyle-informed planning."}
             </p>
             <div className="mt-6 grid grid-cols-2 gap-3">
-              <div className="rounded-2xl bg-[#f8fbf8] p-4">
-                <p className="text-sm font-bold text-[#68806f]">Project Twins</p>
+              <div className="rounded-2xl bg-[#f8fafc] p-4">
+                <p className="text-sm font-bold text-[#64748b]">Patient twins</p>
                 <p className="mt-1 text-2xl font-black">
                   {formatNumber(project?.patient_twins)}
                 </p>
               </div>
-              <div className="rounded-2xl bg-[#f8fbf8] p-4">
-                <p className="text-sm font-bold text-[#68806f]">Status</p>
+              <div className="rounded-2xl bg-[#f8fafc] p-4">
+                <p className="text-sm font-bold text-[#64748b]">Study status</p>
                 <p className="mt-1 text-2xl font-black capitalize">
                   {project?.status ?? "--"}
                 </p>
@@ -250,38 +252,38 @@ export default async function DashboardPage() {
             </div>
           </article>
 
-          <article className="rounded-[2rem] border border-[#dce7df] bg-white/82 p-6 shadow-sm">
+          <article className="rounded-[2rem] border border-[#d6dee8] bg-white/90 p-6 shadow-sm">
             <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
               <div>
-                <p className="text-sm font-black uppercase tracking-[0.2em] text-[#68806f]">
-                  Interview Demo Flow
+                <p className="text-sm font-black uppercase tracking-[0.2em] text-[#64748b]">
+                  Research Flow
                 </p>
-                <h2 className="mt-3 text-3xl font-black tracking-[-0.04em]">
-                  Follow the data through the system
+                <h2 className="mt-3 text-3xl font-black tracking-[-0.04em] text-[#162235]">
+                  Move from study structure to a concrete patient story
                 </h2>
               </div>
               <Link
-                href="/simulations"
-                className="rounded-full bg-[#173f2a] px-5 py-3 text-center text-sm font-black text-white"
+                href="/"
+                className="rounded-full bg-[#24364f] px-5 py-3 text-center text-sm font-black text-white"
               >
-                Jump to Wow Demo
+                Open research summary
               </Link>
             </div>
 
             <div className="mt-6 grid gap-3 md:grid-cols-2">
-              {demoStages.map((stage) => (
+              {workflowStages.map((stage) => (
                 <Link
                   key={stage.href}
                   href={stage.href}
-                  className="rounded-[1.25rem] bg-[#f8fbf8] p-5 transition hover:-translate-y-0.5 hover:bg-[#f2f7f1]"
+                  className="rounded-[1.25rem] bg-[#f8fafc] p-5 transition hover:-translate-y-0.5 hover:bg-[#eef3f9]"
                 >
-                  <p className="text-xs font-black uppercase tracking-[0.18em] text-[#68806f]">
+                  <p className="text-xs font-black uppercase tracking-[0.18em] text-[#64748b]">
                     {stage.label}
                   </p>
-                  <h3 className="mt-2 text-xl font-black text-[#173f2a]">
+                  <h3 className="mt-2 text-xl font-black text-[#162235]">
                     {stage.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-6 text-[#486254]">
+                  <p className="mt-2 text-sm leading-6 text-[#475569]">
                     {stage.detail}
                   </p>
                 </Link>
@@ -290,12 +292,60 @@ export default async function DashboardPage() {
           </article>
         </section>
 
+        {!connected ? (
+          <div className="mt-6 grid gap-6">
+            <EmptyWorkspaceState
+              title="The overview page explains the structure of the system."
+              description="This page exists to orient first-time users. Once the backend is available, it becomes the operational summary for site coverage, patient volume, and overall model quality."
+              bullets={[
+                "System status and which layers are currently available",
+                "How many participating sites and patient twins are in scope",
+                "A guided path from the network layer to patient-level review",
+              ]}
+              primaryHref="/"
+              primaryLabel="Open the queue"
+              secondaryHref="/risks"
+              secondaryLabel="Open the workbench"
+            />
+
+            <WorkflowGuide
+              title="What each area of the product is for"
+              steps={[
+                {
+                  label: "Queue",
+                  title: "Review who needs attention first",
+                  description: "The home screen prioritizes patients and suggests the next review step.",
+                  href: "/",
+                },
+                {
+                  label: "Workbench",
+                  title: "Open a patient profile",
+                  description: "Use this when you want ranked risk, contributors, and planning options in one place.",
+                  href: "/risks",
+                },
+                {
+                  label: "Population",
+                  title: "Study cohort-wide patterns",
+                  description: "This is where lifestyle-risk relationships are summarized for the full synthetic cohort.",
+                  href: "/causes",
+                },
+                {
+                  label: "Network",
+                  title: "Inspect federated learning behavior",
+                  description: "Use this to understand site participation, privacy controls, and aggregate model quality.",
+                  href: "/federation",
+                },
+              ]}
+            />
+          </div>
+        ) : null}
+
         <section className="mt-6 grid gap-6 lg:grid-cols-2">
-          <article className="rounded-[2rem] border border-[#dce7df] bg-white/82 p-6 shadow-sm">
-            <p className="text-sm font-black uppercase tracking-[0.2em] text-[#68806f]">
+          <article className="rounded-[2rem] border border-[#d6dee8] bg-white/90 p-6 shadow-sm">
+            <p className="text-sm font-black uppercase tracking-[0.2em] text-[#64748b]">
               Site Cohort Scale
             </p>
-            <h2 className="mt-3 text-3xl font-black tracking-[-0.04em]">
+            <h2 className="mt-3 text-3xl font-black tracking-[-0.04em] text-[#162235]">
               Patient records by federated site
             </h2>
             <div className="mt-5">
@@ -303,11 +353,11 @@ export default async function DashboardPage() {
             </div>
           </article>
 
-          <article className="rounded-[2rem] border border-[#dce7df] bg-white/82 p-6 shadow-sm">
-            <p className="text-sm font-black uppercase tracking-[0.2em] text-[#68806f]">
-              Model Signal
+          <article className="rounded-[2rem] border border-[#d6dee8] bg-white/90 p-6 shadow-sm">
+            <p className="text-sm font-black uppercase tracking-[0.2em] text-[#64748b]">
+              Model Summary
             </p>
-            <h2 className="mt-3 text-3xl font-black tracking-[-0.04em]">
+            <h2 className="mt-3 text-3xl font-black tracking-[-0.04em] text-[#162235]">
               Aggregated disease-risk AUC
             </h2>
             <div className="mt-5">

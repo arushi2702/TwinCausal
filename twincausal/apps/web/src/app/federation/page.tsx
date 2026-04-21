@@ -72,25 +72,25 @@ export default async function FederationPage() {
   return (
     <main className="min-h-screen bg-[#eef4ef] px-6 py-8 text-[#10251b] md:px-10">
       <section className="mx-auto max-w-7xl">
-        <AppNav badge={summary ? "Live API" : "Offline"} />
+        <AppNav badge={summary ? "Network operations" : "Offline"} />
 
         <header className="mt-12 grid gap-8 lg:grid-cols-[1fr_0.75fr]">
           <div>
             <p className="text-sm font-bold uppercase tracking-[0.24em] text-[#68806f]">
-              Federated Training
+              Network
             </p>
             <h1 className="mt-4 max-w-4xl text-5xl font-black tracking-[-0.05em] md:text-6xl">
-              Disease-risk models trained across synthetic site boundaries.
+              Monitor how the network learns across participating sites.
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-8 text-[#41594b]">
-              This page reads the generated federated simulation artifact from
-              FastAPI and shows the site-level updates behind the demo.
+              This view tracks cross-site participation, aggregate model
+              quality, and privacy controls without pooling raw patient data.
             </p>
           </div>
 
           <div className="rounded-[2rem] bg-[#10251b] p-6 text-white shadow-2xl shadow-[#173f2a]/15">
             <p className="text-sm font-semibold text-[#a8c5b3]">
-              Federated Simulation Summary
+              Network summary
             </p>
             <div className="mt-5 grid grid-cols-2 gap-3">
               <div className="rounded-2xl border border-white/10 bg-white/8 p-4">
@@ -115,7 +115,7 @@ export default async function FederationPage() {
         {!summary ? (
           <section className="mt-10 rounded-[2rem] border border-[#d9896a]/40 bg-white/80 p-6">
             <h2 className="text-2xl font-black text-[#173f2a]">
-              Start the FastAPI backend to load live federation results.
+              Start the FastAPI backend to load network results.
             </h2>
             <p className="mt-3 text-[#486254]">
               Run `python -m uvicorn app.main:app --reload --port 8000` from
@@ -164,10 +164,10 @@ export default async function FederationPage() {
             <section className="mt-5 grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
               <article className="rounded-[2rem] border border-[#dce7df] bg-white/80 p-6 shadow-sm">
                 <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#68806f]">
-                  Federated Rounds
+                  Training rounds
                 </p>
                 <h2 className="mt-3 text-3xl font-black tracking-[-0.03em]">
-                  Training history with dropout and privacy noise
+                  Learning stability over successive rounds
                 </h2>
                 <div className="mt-5">
                   <FederatedRoundChart data={roundChartData} />
@@ -176,7 +176,7 @@ export default async function FederationPage() {
 
               <article className="rounded-[2rem] bg-[#10251b] p-6 text-white shadow-2xl shadow-[#173f2a]/15">
                 <p className="text-sm font-semibold text-[#a8c5b3]">
-                  Privacy Story
+                  Privacy controls
                 </p>
                 <h2 className="mt-3 text-3xl font-black tracking-[-0.04em]">
                   {history?.round_count ?? "--"} simulated rounds
@@ -201,7 +201,7 @@ export default async function FederationPage() {
                     Round Trace
                   </p>
                   <h2 className="mt-3 text-3xl font-black tracking-[-0.03em]">
-                    Site participation by round
+                    Site participation over time
                   </h2>
                 </div>
                 <span className="rounded-full bg-[#e2f0df] px-4 py-2 text-sm font-bold text-[#173f2a]">
@@ -245,7 +245,7 @@ export default async function FederationPage() {
 
               <article className="rounded-[2rem] border border-[#dce7df] bg-white/80 p-6 shadow-sm">
                 <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#68806f]">
-                  Disease Performance
+                  Target performance
                 </p>
                 <h2 className="mt-3 text-3xl font-black tracking-[-0.03em]">
                   Aggregated target AUC
@@ -260,10 +260,10 @@ export default async function FederationPage() {
               <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
                 <div>
                   <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#68806f]">
-                    Aggregated Disease Metrics
+                    Aggregated Model Metrics
                   </p>
                   <h2 className="mt-3 text-3xl font-black tracking-[-0.03em]">
-                    Live model-update summary
+                    Aggregated model summary
                   </h2>
                 </div>
                 <span className="rounded-full bg-[#e2f0df] px-4 py-2 text-sm font-bold text-[#173f2a]">

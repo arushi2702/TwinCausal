@@ -38,8 +38,8 @@ type RoundDatum = {
   privacyNoise: number;
 };
 
-const axisColor = "#68806f";
-const gridColor = "#dce7df";
+const axisColor = "#64748b";
+const gridColor = "#d6dee8";
 
 function useChartReady() {
   return useSyncExternalStore(
@@ -83,17 +83,17 @@ export function MetricBarChart({
             axisLine={false}
           />
           <Tooltip
-            cursor={{ fill: "rgba(216, 243, 106, 0.15)" }}
+            cursor={{ fill: "rgba(122, 145, 173, 0.12)" }}
             contentStyle={{
-              border: "1px solid #dce7df",
+              border: "1px solid #d6dee8",
               borderRadius: "16px",
-              boxShadow: "0 12px 30px rgba(23, 63, 42, 0.12)",
+              boxShadow: "0 12px 30px rgba(36, 54, 79, 0.12)",
             }}
           />
           <Bar
             dataKey="value"
             name={valueLabel}
-            fill="#173f2a"
+            fill="#24364f"
             radius={[12, 12, 0, 0]}
           />
         </BarChart>
@@ -106,16 +106,16 @@ export function HorizontalRiskBars({ data }: { data: BarDatum[] }) {
   return (
     <div className="grid gap-3">
       {data.map((item) => (
-        <div key={item.name} className="rounded-2xl bg-[#f8fbf8] p-4">
+        <div key={item.name} className="rounded-2xl bg-[#f8fafc] p-4">
           <div className="flex items-center justify-between gap-4">
-            <p className="font-black text-[#173f2a]">{item.name}</p>
-            <p className="text-xl font-black text-[#173f2a]">
+            <p className="font-black text-[#24364f]">{item.name}</p>
+            <p className="text-xl font-black text-[#24364f]">
               {percent(item.value)}
             </p>
           </div>
-          <div className="mt-3 h-3 overflow-hidden rounded-full bg-[#dce7df]">
+          <div className="mt-3 h-3 overflow-hidden rounded-full bg-[#d6dee8]">
             <div
-              className="h-full rounded-full bg-[#d8f36a]"
+              className="h-full rounded-full bg-[#7a91ad]"
               style={{ width: `${Math.max(item.value * 100, 3)}%` }}
             />
           </div>
@@ -152,16 +152,16 @@ export function DeltaBarChart({ data }: { data: DeltaDatum[] }) {
           <Tooltip
             formatter={(value) => `${(Number(value) * 100).toFixed(2)}%`}
             contentStyle={{
-              border: "1px solid #dce7df",
+              border: "1px solid #d6dee8",
               borderRadius: "16px",
-              boxShadow: "0 12px 30px rgba(23, 63, 42, 0.12)",
+              boxShadow: "0 12px 30px rgba(36, 54, 79, 0.12)",
             }}
           />
           <Bar dataKey="delta" name="Risk delta" radius={[12, 12, 0, 0]}>
             {data.map((entry) => (
               <Cell
                 key={entry.name}
-                fill={entry.delta <= 0 ? "#d8f36a" : "#d9896a"}
+                fill={entry.delta <= 0 ? "#6f8aa8" : "#b85c5c"}
               />
             ))}
           </Bar>
@@ -198,16 +198,16 @@ export function BaselineSimulationChart({ data }: { data: TrendDatum[] }) {
           <Tooltip
             formatter={(value) => `${(Number(value) * 100).toFixed(1)}%`}
             contentStyle={{
-              border: "1px solid #dce7df",
+              border: "1px solid #d6dee8",
               borderRadius: "16px",
-              boxShadow: "0 12px 30px rgba(23, 63, 42, 0.12)",
+              boxShadow: "0 12px 30px rgba(36, 54, 79, 0.12)",
             }}
           />
           <Legend />
           <Line
             type="monotone"
             dataKey="baseline"
-            stroke="#173f2a"
+            stroke="#24364f"
             strokeWidth={3}
             dot={{ r: 4 }}
             name="Baseline"
@@ -215,7 +215,7 @@ export function BaselineSimulationChart({ data }: { data: TrendDatum[] }) {
           <Line
             type="monotone"
             dataKey="simulated"
-            stroke="#d9896a"
+            stroke="#8a5a7b"
             strokeWidth={3}
             dot={{ r: 4 }}
             name="Simulated"
@@ -259,9 +259,9 @@ export function FederatedRoundChart({ data }: { data: RoundDatum[] }) {
           />
           <Tooltip
             contentStyle={{
-              border: "1px solid #dce7df",
+              border: "1px solid #d6dee8",
               borderRadius: "16px",
-              boxShadow: "0 12px 30px rgba(23, 63, 42, 0.12)",
+              boxShadow: "0 12px 30px rgba(36, 54, 79, 0.12)",
             }}
           />
           <Legend />
@@ -269,7 +269,7 @@ export function FederatedRoundChart({ data }: { data: RoundDatum[] }) {
             yAxisId="left"
             type="monotone"
             dataKey="meanAuc"
-            stroke="#173f2a"
+            stroke="#24364f"
             strokeWidth={3}
             dot={{ r: 4 }}
             name="Mean AUC"
@@ -278,7 +278,7 @@ export function FederatedRoundChart({ data }: { data: RoundDatum[] }) {
             yAxisId="right"
             type="monotone"
             dataKey="privacyNoise"
-            stroke="#d9896a"
+            stroke="#8a5a7b"
             strokeWidth={3}
             dot={{ r: 4 }}
             name="Privacy noise"
@@ -291,8 +291,8 @@ export function FederatedRoundChart({ data }: { data: RoundDatum[] }) {
 
 function EmptyChart() {
   return (
-    <div className="grid h-72 place-items-center rounded-2xl border border-dashed border-[#c8d8ce] bg-[#f8fbf8] text-center">
-      <p className="max-w-xs text-sm font-bold leading-6 text-[#68806f]">
+    <div className="grid h-72 place-items-center rounded-2xl border border-dashed border-[#d6dee8] bg-[#f8fafc] text-center">
+      <p className="max-w-xs text-sm font-bold leading-6 text-[#64748b]">
         Chart data will appear here after the backend artifacts are available.
       </p>
     </div>

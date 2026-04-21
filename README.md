@@ -1,63 +1,94 @@
 # TwinCausal
 
-TwinCausal is a healthcare AI web app prototype. It shows how patient health data over time can be used to predict possible disease risks and understand which lifestyle habits may be affecting those risks.
+TwinCausal is a synthetic healthcare AI research project that studies whether longitudinal patient data from multiple sites can be used to:
 
-The project uses fake/synthetic patient data, not real medical records, so it is safe to test and demo.
+- identify patients with elevated disease risk
+- understand which lifestyle patterns may be contributing to that risk
+- compare healthier future scenarios through counterfactual planning
 
-## Current Standing
+The project uses synthetic patient data only, not real medical records.
 
-- It creates fake patient data from multiple hospitals or health centers.
-- Each hospital keeps its own data instead of sending all patient data to one place.
-- The system learns disease-risk patterns from these separate sites.
-- It creates a digital version of each patient’s health profile using their health trends over time.
-- It predicts which diseases or health risks are most likely for a patient.
-- It shows which lifestyle factors, like activity, sleep, stress, smoking, or diet, may be linked to those risks.
-- It lets users test “what if” scenarios, such as better sleep, more exercise, lower stress, or healthier diet.
-- It has a FastAPI backend and a Next.js dashboard where users can view the results.
+## What The Project Is Trying To Achieve
 
-## Architecture
+TwinCausal explores one central idea:
+
+Can we connect prediction, explanation, and intervention planning in a privacy-conscious multi-site setting without pooling raw patient data into one central dataset?
+
+To study that question, the system combines:
+
+- federated learning simulation across synthetic healthcare sites
+- digital twin style patient summaries built from time-series health trends
+- disease-risk ranking
+- lifestyle association analysis with adjustment logic
+- counterfactual planning scenarios
+- a research-summary web interface for presenting the findings
+
+## What The Web App Shows
+
+The frontend is structured like a research project summary rather than a generic dashboard.
+
+Main sections:
+
+- `/`
+  Research summary, project goal, key findings, and one patient’s end-to-end story
+- `/dashboard`
+  Study design, system structure, and workflow across network, cohort, patient, and planning layers
+- `/risks`
+  Cohort explorer with patient queue, risk summaries, and links into full patient profiles
+- `/patients/[patientId]`
+  One patient case study from raised risk signal to projected intervention response
+- `/causes`
+  Cohort findings: adjusted lifestyle-risk relationships and interpretation limits
+- `/simulations`
+  Planning results: baseline versus projected changes under healthier scenarios
+- `/federation`
+  Federated network view: participating sites, rounds, privacy controls, and aggregated performance
+- `/model-card`
+  Evaluation summary: target-wise AUC, feature importance, intended use, and safety boundaries
+- `http://localhost:8000/docs`
+  FastAPI API documentation
+
+## One Patient Story
+
+A major part of the project is making the idea understandable through one relatable patient case.
+
+The patient flow is:
+
+1. A synthetic patient surfaces in the cohort because one disease-risk signal is elevated.
+2. The patient profile shows the highest ranked disease risks.
+3. The app highlights which lifestyle factors appear most associated with that profile.
+4. The planning layer compares healthier scenarios such as improved activity, sleep/stress, or diet.
+5. The interviewer can then see how the abstract modeling pipeline becomes a concrete patient story.
+
+## System Flow
 
 ```text
-Synthetic site data
+Synthetic multi-site patient data
         |
         v
-Schema validation and site splitting
+Schema validation and site split
         |
         v
 Federated training simulation
         |
         v
-Digital twin feature builder
+Digital twin feature generation
         |
         v
-Disease-risk model
+Disease-risk scoring
         |
         v
-Lifestyle causal analysis
+Lifestyle association analysis
         |
         v
-Counterfactual lifestyle simulation
+Counterfactual planning scenarios
         |
         v
 FastAPI backend
         |
         v
-Next.js research console
+Next.js research-summary interface
 ```
-
-## Main Demo Pages
-
-| Page | Purpose |
-|---|---|
-| `/` | Product-style landing page |
-| `/dashboard` | Live command center and demo readiness |
-| `/federation` | Federated rounds, site dropout, privacy story, AUC charts |
-| `/risks` | Patient disease-risk rankings and patient search |
-| `/patients/[patientId]` | Full patient drill-down: risks, causes, counterfactuals |
-| `/causes` | Causal DAG, assumptions, confounders, adjusted-vs-unadjusted signals |
-| `/simulations` | Counterfactual baseline-vs-simulated risk shifts |
-| `/model-card` | Model evaluation, AUC, feature importance, safety boundaries |
-| `http://localhost:8000/docs` | Live FastAPI documentation |
 
 ## Tech Stack
 
@@ -82,14 +113,14 @@ Data and ML:
 - scikit-learn
 - synthetic longitudinal patient data
 
-Prototype AI methods:
+Current prototype methods:
 
-- Local federated training simulation
-- Random Forest disease-risk model
-- Digital twin feature snapshots
-- Confounder-adjusted permutation importance
-- Correlation-scaled counterfactual simulation
-- Model cards and causal model cards
+- local federated training simulation
+- disease-risk modeling from engineered patient trend features
+- digital twin snapshot generation
+- confounder-aware lifestyle signal analysis
+- counterfactual scenario comparison
+- model cards and causal model cards
 
 ## Quick Start
 
@@ -115,32 +146,44 @@ http://localhost:8000/docs
 
 ## Generated Artifacts
 
-TwinCausal generates local synthetic artifacts under:
+TwinCausal generates synthetic outputs under:
 
 ```text
 twincausal/data/synthetic
 ```
 
-Key outputs:
+Important generated outputs include:
 
 - synthetic patient tables
 - site-level split datasets
-- federated model updates
+- federated model summaries
 - federated round history
-- digital twin disease-risk outputs
-- lifestyle causal summaries
-- counterfactual simulation outputs
+- patient disease-risk outputs
+- lifestyle association summaries
+- counterfactual scenario outputs
 - disease-risk model card
 - causal model card
 
-Generated datasets and artifacts are intentionally ignored by git.
+Generated artifacts are ignored by git by default.
 
-## Realistic Limitations
+## Current Limitations
 
-- The data is synthetic, not real clinical data.
-- The federated learning layer is a local simulation, not a deployed multi-institution network.
-- The digital twin model uses engineered snapshot/trend features, not a deep sequence model yet.
-- The causal layer demonstrates causal-style adjustment and assumptions, but it is not clinical causal proof.
-- Counterfactual simulations are illustrative and based on simplified effect scaling.
-- Model metrics are useful for demo credibility, not medical validation.
-interface.
+- The data is synthetic, not clinical data.
+- The federated layer is simulated locally, not deployed across real institutions.
+- The digital twin layer currently uses engineered snapshot and trend features rather than a deeper sequence model.
+- The lifestyle analysis layer supports interpretation and hypothesis generation, not clinical causal proof.
+- Counterfactual scenarios are simplified planning approximations.
+- The project is a research prototype, not a medical product.
+
+## Why This Project Is Strong For Interviews
+
+TwinCausal shows:
+
+- full-stack product thinking
+- healthcare AI framing
+- federated-learning architecture
+- time-series and patient-level modeling
+- interpretable findings
+- a coherent patient story that makes the system understandable
+
+That combination makes it useful both as a technical project and as a research-style presentation.

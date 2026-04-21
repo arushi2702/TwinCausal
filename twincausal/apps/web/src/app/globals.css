@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #eef4ef;
-  --foreground: #10251b;
+  --background: #edf2f7;
+  --foreground: #162235;
   --font-twincausal-sans: "Aptos", "Segoe UI", "Trebuchet MS", sans-serif;
   --font-twincausal-mono: "Cascadia Code", "Consolas", monospace;
 }
@@ -27,8 +27,8 @@ body {
   min-height: 100%;
   margin: 0;
   background:
-    radial-gradient(circle at top left, rgba(216, 243, 106, 0.28), transparent 34rem),
-    linear-gradient(135deg, #eef4ef 0%, #f8fbf8 48%, #e0eadf 100%);
+    radial-gradient(circle at top left, rgba(120, 144, 178, 0.18), transparent 34rem),
+    linear-gradient(135deg, #edf2f7 0%, #f8fafc 45%, #e2e8f0 100%);
   color: var(--foreground);
   font-family: var(--font-twincausal-sans);
 }

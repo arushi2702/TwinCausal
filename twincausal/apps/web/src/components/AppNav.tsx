@@ -1,50 +1,67 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 type AppNavProps = {
   badge?: string;
 };
 
 const navItems = [
-  { href: "/dashboard", label: "Dashboard" },
-  { href: "/federation", label: "Federation" },
-  { href: "/risks", label: "Disease Risks" },
-  { href: "/causes", label: "Lifestyle Causes" },
-  { href: "/simulations", label: "Simulations" },
-  { href: "/model-card", label: "Model Card" },
+  { href: "/", label: "Summary" },
+  { href: "/risks", label: "Cohort Explorer" },
+  { href: "/dashboard", label: "Study Design" },
+  { href: "/causes", label: "Findings" },
+  { href: "/federation", label: "Network" },
+  { href: "/simulations", label: "Planning" },
+  { href: "/model-card", label: "Evaluation" },
 ];
 
 export function AppNav({ badge = "Research Console" }: AppNavProps) {
+  const pathname = usePathname();
+
   return (
-    <nav className="sticky top-4 z-20 flex items-center justify-between rounded-full border border-[#c8d8ce] bg-white/82 px-5 py-3 shadow-lg shadow-[#173f2a]/8 backdrop-blur-xl">
-      <Link href="/" className="flex items-center gap-3">
-        <span className="grid h-9 w-9 place-items-center rounded-full bg-[#10251b] text-sm font-black text-[#d8f36a]">
-          TC
-        </span>
-        <span>
-          <span className="block text-lg font-black tracking-[-0.04em]">
-            TwinCausal
+    <nav className="sticky top-4 z-20 rounded-[2rem] border border-[#d6dee8] bg-white/92 px-4 py-4 shadow-lg shadow-[#24364f]/8 backdrop-blur-xl">
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <Link href="/" className="flex items-center gap-3">
+          <span className="grid h-10 w-10 place-items-center rounded-full bg-[#1f3047] text-sm font-black text-[#dbe7f5]">
+            TC
           </span>
-          <span className="hidden text-xs font-semibold uppercase tracking-[0.18em] text-[#68806f] sm:block">
-            Federated health AI
+          <span>
+            <span className="block text-lg font-black tracking-[-0.04em]">
+              TwinCausal
+            </span>
+            <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-[#64748b]">
+              Federated health research
+            </span>
           </span>
-        </span>
-      </Link>
+        </Link>
 
-      <div className="hidden items-center gap-5 text-sm font-bold text-[#486254] lg:flex">
-        {navItems.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            className="transition hover:text-[#10251b]"
-          >
-            {item.label}
-          </Link>
-        ))}
+        <div className="flex flex-wrap gap-2 text-sm font-bold text-[#475569]">
+          {navItems.map((item) => {
+            const active =
+              pathname === item.href || pathname.startsWith(`${item.href}/`);
+
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`rounded-full px-4 py-2 transition ${
+                  active
+                    ? "bg-[#24364f] text-white shadow-md shadow-[#24364f]/15"
+                    : "bg-[#f3f6fb] text-[#475569] hover:bg-[#e5ecf6] hover:text-[#162235]"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </div>
+
+        <span className="self-start rounded-full bg-[#24364f] px-4 py-2 text-xs font-black uppercase tracking-[0.16em] text-white">
+          {badge}
+        </span>
       </div>
-
-      <span className="rounded-full bg-[#173f2a] px-4 py-2 text-xs font-black uppercase tracking-[0.16em] text-white">
-        {badge}
-      </span>
     </nav>
   );
 }
