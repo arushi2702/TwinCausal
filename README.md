@@ -175,15 +175,3 @@ Generated artifacts are ignored by git by default.
 - Counterfactual scenarios are simplified planning approximations.
 - The project is a research prototype, not a medical product.
 
-## Why This Project Is Strong For Interviews
-
-TwinCausal shows:
-
-- full-stack product thinking
-- healthcare AI framing
-- federated-learning architecture
-- time-series and patient-level modeling
-- interpretable findings
-- a coherent patient story that makes the system understandable
-
-That combination makes it useful both as a technical project and as a research-style presentation.
